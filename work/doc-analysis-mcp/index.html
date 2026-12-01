@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>doc-analysis MCP — XHLYY</title>
+    <meta name="description" content="把可回溯文档分析做成任何 MCP Agent 都能调用的标准服务。">
+    <meta name="theme-color" content="#0c0d0e">
+    <meta property="og:title" content="doc-analysis MCP — XHLYY">
+    <meta property="og:description" content="A cross-agent MCP server for document intelligence.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://xhlyy.github.io/work/doc-analysis-mcp/">
+    <meta property="og:image" content="https://xhlyy.github.io/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/assets/site.webmanifest">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="grid-lines" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-shell header-inner">
+        <a class="brand" href="/" aria-label="XHLYY 首页">
+          <span class="brand-mark">XH</span>
+          <span>XHLYY / 26</span>
+        </a>
+        <nav class="site-nav" data-nav aria-label="主导航">
+          <a href="/">Index</a>
+          <a href="/projects/" aria-current="page">Work</a>
+          <a href="/#about">About</a>
+          <a href="https://github.com/xhlyy" rel="me">GitHub ↗</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button" type="button" data-theme-toggle aria-label="切换主题">☼</button>
+          <button class="icon-button menu-button" type="button" data-menu-toggle aria-label="打开导航" aria-expanded="false">≡</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="site-shell detail-hero">
+        <div class="page-kicker">Project 02 / MCP Server</div>
+        <div class="detail-grid">
+          <div>
+            <h1 class="detail-title">doc-analysis <span>MCP</span></h1>
+            <p class="detail-summary">
+              把同一套文档分析方法封装成标准 MCP 服务。Claude、Codex、Cursor 或任何支持 MCP 的宿主，
+              都能使用同一组工具与证据规范。
+            </p>
+          </div>
+          <div class="detail-aside">
+            <div class="detail-meta-row"><span>Type</span><span>MCP stdio server</span></div>
+            <div class="detail-meta-row"><span>Version</span><span>v0.1.0</span></div>
+            <div class="detail-meta-row"><span>Runtime</span><span>Python 3.9+</span></div>
+            <div class="detail-meta-row"><span>Protocol</span><span>2025-11-25</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-shell detail-content">
+        <div class="detail-section reveal">
+          <div class="detail-label">01 / Idea</div>
+          <div class="detail-body">
+            <h2>不是某个 Agent 的插件，而是 Agent 之间的共同接口。</h2>
+            <p>
+              Skill 很适合单个 Agent 的工作流，但不同宿主有不同插件格式。MCP 把能力抽离成标准 JSON-RPC 服务：
+              工具描述、参数结构、结果格式和资源都由协议承载。
+            </p>
+            <div class="callout">
+              服务端不依赖 MCP SDK，只使用 Python 标准库与 stdio。减少依赖，也降低接入成本。
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section reveal">
+          <div class="detail-label">02 / Tools</div>
+          <div class="detail-body">
+            <h2>五个工具，覆盖从准备到诊断的完整路径。</h2>
+            <table class="tool-table">
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>doc_prepare</code></td>
+                  <td>建立结构地图，并返回必须遵守的证据优先工作流。</td>
+                </tr>
+                <tr>
+                  <td><code>doc_map</code></td>
+                  <td>提取标题、段号、字数、表格、图片与结构异常。</td>
+                </tr>
+                <tr>
+                  <td><code>doc_extract</code></td>
+                  <td>按段号或关键词取原文，支持搜索段号与表格导出。</td>
+                </tr>
+                <tr>
+                  <td><code>doc_guide</code></td>
+                  <td>返回完整 Skill、分析透镜、取证规则或输出模板。</td>
+                </tr>
+                <tr>
+                  <td><code>doc_health</code></td>
+                  <td>检查 Python、Office 解析依赖、脚本与支持格式。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="detail-section reveal">
+          <div class="detail-label">03 / Architecture</div>
+          <div class="detail-body">
+            <h2>可移植的薄层，复用同一套文档解析。</h2>
+            <div class="workflow">
+              <article class="workflow-step">
+                <span>01</span>
+                <h3>MCP Host</h3>
+                <p>Agent 通过 stdio 启动服务并发现工具。</p>
+              </article>
+              <article class="workflow-step">
+                <span>02</span>
+                <h3>Protocol</h3>
+                <p>JSON-RPC 处理工具、资源与 Prompt。</p>
+              </article>
+              <article class="workflow-step">
+                <span>03</span>
+                <h3>Parsers</h3>
+                <p>docx、pptx、xlsx、Markdown 与文本解析。</p>
+              </article>
+              <article class="workflow-step">
+                <span>04</span>
+                <h3>Evidence</h3>
+                <p>返回可引用、可定位的分析上下文。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section reveal">
+          <div class="detail-label">04 / Install</div>
+          <div class="detail-body">
+            <h2>安装后接入任意 MCP 宿主。</h2>
+            <div class="code-block" id="install-mcp">python -m pip install "doc-analysis-mcp[documents] @ https://github.com/xhlyy/doc-analysis-mcp/raw/main/artifacts/doc_analysis_mcp-0.1.0-py3-none-any.whl"</div>
+            <button class="button secondary" style="margin-top: 1rem" type="button" data-copy="#install-mcp">复制安装命令</button>
+            <p style="margin-top: 1rem">
+              安装后执行 <span class="inline-code">doc-analysis-mcp</span> 启动服务。通用 MCP 配置如下：
+            </p>
+            <div class="code-block" id="mcp-config">{"mcpServers":{"doc-analysis":{"command":"doc-analysis-mcp","args":[]}}}</div>
+            <button class="button secondary" style="margin-top: 1rem" type="button" data-copy="#mcp-config">复制 MCP 配置</button>
+            <div class="hero-actions" style="margin-top: 1.5rem">
+              <a class="button primary" href="https://github.com/xhlyy/doc-analysis-mcp">查看源码 ↗</a>
+              <a class="button secondary" href="https://github.com/xhlyy/doc-analysis-mcp/releases/tag/v0.1.0">Release v0.1.0</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell">
+        <div class="footer-main">
+          <div class="footer-brand">XHLYY</div>
+          <div class="footer-links">
+            <a href="/projects/">All projects</a>
+            <a href="https://github.com/xhlyy/doc-analysis-mcp">GitHub</a>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>One protocol. Any capable agent.</span>
+          <span>© <span data-year>2026</span> XHLYY</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

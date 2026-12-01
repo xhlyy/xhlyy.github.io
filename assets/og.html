@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+      body {
+        display: grid;
+        padding: 54px 64px;
+        grid-template-columns: 1fr 280px;
+        gap: 40px;
+        align-items: end;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(201, 255, 72, .2), transparent 240px),
+          linear-gradient(rgba(244,240,230,.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(244,240,230,.07) 1px, transparent 1px),
+          #0c0d0e;
+        background-size: auto, 64px 64px, 64px 64px, auto;
+        color: #f4f0e6;
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      .mark {
+        position: absolute;
+        top: 42px;
+        left: 64px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(244,240,230,.26);
+        color: #c9ff48;
+        font: 700 18px/1 "Cascadia Code", Consolas, monospace;
+        letter-spacing: .16em;
+      }
+      h1 {
+        max-width: 830px;
+        margin: 0;
+        font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+        font-size: 132px;
+        font-weight: 900;
+        letter-spacing: -.075em;
+        line-height: .82;
+        text-transform: uppercase;
+      }
+      h1 span { color: #c9ff48; }
+      .side {
+        padding-bottom: 8px;
+        color: #a5a69f;
+        font-size: 22px;
+        line-height: 1.45;
+      }
+      .side strong {
+        display: block;
+        margin-bottom: 20px;
+        color: #f4f0e6;
+        font-size: 25px;
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 9px 13px;
+        border: 1px solid rgba(244,240,230,.25);
+        border-radius: 999px;
+        color: #c9ff48;
+        font: 14px/1 "Cascadia Code", Consolas, monospace;
+        letter-spacing: .08em;
+      }
+      .dot {
+        position: absolute;
+        right: 62px;
+        top: 58px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #ff7148;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark">XHLYY / 26</div>
+    <div class="dot"></div>
+    <h1>Agent tools<br>built on<br><span>evidence.</span></h1>
+    <div class="side">
+      <strong>@xhlyy</strong>
+      Skills, MCP, and document intelligence for agents that need to show their work.
+      <div class="tag">xhlyy.github.io</div>
+    </div>
+  </body>
+</html>

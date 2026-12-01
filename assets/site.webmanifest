@@ -1,0 +1,16 @@
+{
+  "name": "XHLYY — Agent tools built on evidence",
+  "short_name": "XHLYY",
+  "description": "Agent Skills, MCP, and document intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0d0e",
+  "theme_color": "#0c0d0e",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

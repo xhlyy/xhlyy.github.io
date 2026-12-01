@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>doc-analysis Skill — XHLYY</title>
+    <meta name="description" content="一个把文档分析变成结构地图、原文取证、证据表与判断的 Agent Skill。">
+    <meta name="theme-color" content="#0c0d0e">
+    <meta property="og:title" content="doc-analysis Skill — XHLYY">
+    <meta property="og:description" content="Traceable document analysis for Agent workflows.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://xhlyy.github.io/work/doc-analysis/">
+    <meta property="og:image" content="https://xhlyy.github.io/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/assets/site.webmanifest">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="grid-lines" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-shell header-inner">
+        <a class="brand" href="/" aria-label="XHLYY 首页">
+          <span class="brand-mark">XH</span>
+          <span>XHLYY / 26</span>
+        </a>
+        <nav class="site-nav" data-nav aria-label="主导航">
+          <a href="/">Index</a>
+          <a href="/projects/" aria-current="page">Work</a>
+          <a href="/#about">About</a>
+          <a href="https://github.com/xhlyy" rel="me">GitHub ↗</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button" type="button" data-theme-toggle aria-label="切换主题">☼</button>
+          <button class="icon-button menu-button" type="button" data-menu-toggle aria-label="打开导航" aria-expanded="false">≡</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="site-shell detail-hero">
+        <div class="page-kicker">Project 01 / Agent Skill</div>
+        <div class="detail-grid">
+          <div>
+            <h1 class="detail-title">doc-analysis <span>Skill</span></h1>
+            <p class="detail-summary">
+              让 Agent 不再逐段复述，而是先建立结构地图，再取原文证据，最后输出带定位与不确定性的判断。
+            </p>
+          </div>
+          <div class="detail-aside">
+            <div class="detail-meta-row"><span>Type</span><span>Agent Skill</span></div>
+            <div class="detail-meta-row"><span>Status</span><span>Public / Active</span></div>
+            <div class="detail-meta-row"><span>License</span><span>MIT</span></div>
+            <div class="detail-meta-row"><span>Source</span><span>GitHub</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-shell detail-content">
+        <div class="detail-section reveal">
+          <div class="detail-label">01 / Premise</div>
+          <div class="detail-body">
+            <h2>摘要只回答“讲了什么”。分析还要回答“凭什么”。</h2>
+            <p>
+              默认的文档问答很容易流于分段概括。这个 Skill 把分析限制为四件事：定位、证据、判断、不确定性。
+              它先判断用户需要速读、结构分析还是批判评审，再决定工作深度。
+            </p>
+            <div class="callout">不是每一份文档都要写成长报告。关键是输出档位与任务匹配，并让每条判断都可回查。</div>
+          </div>
+        </div>
+
+        <div class="detail-section reveal">
+          <div class="detail-label">02 / Workflow</div>
+          <div class="detail-body">
+            <h2>从结构开始，而不是从第一段开始。</h2>
+            <div class="workflow">
+              <article class="workflow-step">
+                <span>01</span>
+                <h3>定档位</h3>
+                <p>L1 速读、L2 结构分析或 L3 批判评审。</p>
+              </article>
+              <article class="workflow-step">
+                <span>02</span>
+                <h3>建地图</h3>
+                <p>识别标题、段号范围、字数、表格与图片。</p>
+              </article>
+              <article class="workflow-step">
+                <span>03</span>
+                <h3>取证据</h3>
+                <p>按段号或关键词提取原文，不凭记忆复述。</p>
+              </article>
+              <article class="workflow-step">
+                <span>04</span>
+                <h3>写判断</h3>
+                <p>结论先行，标注证据强度与不确定性。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section reveal">
+          <div class="detail-label">03 / Formats</div>
+          <div class="detail-body">
+            <h2>面向真实办公文档，而不只是纯文本。</h2>
+            <p>
+              结构地图支持 <span class="inline-code">docx</span>、<span class="inline-code">pptx</span>、
+              <span class="inline-code">xlsx</span>、Markdown 与 TXT。扫描版 PDF 通过页面转图后识读，
+              并明确标注页码口径与图像识读限制。
+            </p>
+            <p>
+              对 Word 文档，标题识别不仅依赖样式，还会利用大纲级别、中文编号、字号与加粗信号，
+              降低“模板不规范就无法分析”的脆弱性。
+            </p>
+          </div>
+        </div>
+
+        <div class="detail-section reveal">
+          <div class="detail-label">04 / Use it</div>
+          <div class="detail-body">
+            <h2>作为 Skill 安装，或直接调用脚本。</h2>
+            <div class="code-block" id="install-doc-analysis">git clone https://github.com/xhlyy/doc-analysis.git</div>
+            <button class="button secondary" style="margin-top: 1rem" type="button" data-copy="#install-doc-analysis">复制安装命令</button>
+            <p style="margin-top: 1rem">
+              也可以直接使用 <span class="inline-code">scripts/doc_map.py</span> 和
+              <span class="inline-code">scripts/doc_extract.py</span>，接入任何能运行 Python 的 Agent。
+            </p>
+            <div class="hero-actions" style="margin-top: 1.5rem">
+              <a class="button primary" href="https://github.com/xhlyy/doc-analysis">查看源码 ↗</a>
+              <a class="button secondary" href="/work/doc-analysis-mcp/">MCP 版本 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell">
+        <div class="footer-main">
+          <div class="footer-brand">XHLYY</div>
+          <div class="footer-links">
+            <a href="/projects/">All projects</a>
+            <a href="https://github.com/xhlyy/doc-analysis">GitHub</a>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>Traceable by design.</span>
+          <span>© <span data-year>2026</span> XHLYY</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
